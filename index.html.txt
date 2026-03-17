@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💖 Abdullah & Nourhan</title><style>
+body{margin:0;background:black;color:white;font-family:Arial;text-align:center;overflow-x:hidden;}
+.type{overflow:hidden;white-space:nowrap;border-right:2px solid pink;animation: typing 4s steps(40,end) forwards;}
+@keyframes typing{from{width:0}to{width:100%}}
+.heart{position:fixed;color:red;animation: up 5s linear infinite;}
+@keyframes up{from{transform:translateY(100vh);}to{transform:translateY(-10vh);}}
+.star{position:fixed;width:2px;height:2px;background:white;}
+#login{margin-top:150px;}
+input,button{padding:10px;border-radius:10px;border:none;}
+button{background:pink;cursor:pointer;}
+.card{width:80px;height:80px;background:red;border-radius:50%;display:inline-block;line-height:80px;margin:10px;}
+img{width:80%;margin:20px;border-radius:20px;opacity:0;transform:translateY(30px);transition:1s;}
+.show{opacity:1; transform:translateY(0);}
+#box{display:none;position:fixed;top:30%;left:50%;transform:translateX(-50%);background:#111;padding:20px;border-radius:20px;box-shadow:0 0 20px pink;}
+</style></head><body><div id="login">
+<h1 class="type">أدخل كلمة السر يا بودي 💖</h1>
+<input type="password" id="pass">
+<br><br>
+<button onclick="start()">دخول</button>
+</div><div id="site" style="display:none"><h1 class="type">عبدالله 🤍 نورهان</h1>
+<h2 class="type">عالمنا الصغير.. بعيداً عن ضجيج العالم.</h2><h3 class="type">لم تكن صدفة، بل كانت حياة جديدة بدأت حين التقيت بك</h3>
+<h3 class="type">معاك عرفت إن الراحة مش في المكان... الراحة فيك</h3>
+<h3 class="type">وكل يوم بيعدي بحس إني اخترتك صح ألف مرة</h3><h1 class="type">나는 당신을 내 모든 삶을 다해 사랑합니다</h1><p class="type">يوم ما عرفنا بعض كان يوم ولادتي التالته</p><h2>أول مرة اتقابلنا</h2>
+<p>17/12/2025</p>
+<p id="days"></p><p class="type">بحبك</p>
+<p class="type">بموت فيك</p>
+<p class="type">بعشقك</p><h2>دوس ع الكروت 🫣</h2><div class="card" onclick="r(0)">❤️</div>
+<div class="card" onclick="r(1)">❤️</div>
+<div class="card" onclick="r(2)">❤️</div>
+<div class="card" onclick="r(3)">❤️</div><p id="final"></p><h2>💔 اضغط لو بتحبني</h2>
+<button onclick="loveClick()" style="background:red;color:white;">
+اضغط هنا ❤️
+</button><h2>حياتي ب اختصار هنا 💖</h2>
+<div id="g"></div><br>
+<button onclick="showBox()">🎁 مفاجأة</button></div><div id="box">
+<h3>💌 رسالة ليك يا بودي</h3>
+<p>
+لو رجع بيا الزمن ألف مرة… هختارك أنت كل مرة ❤️  
+وحتى في كل مرة كنت هقابلك فيها… كنت هحبك أكتر من اللي قبلها 🥺
+</p>
+<button onclick="box.style.display='none'">اقفل</button>
+</div><script>
+
+// نجوم
+for(let i=0;i<100;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.style.top=Math.random()*100+"%";
+ s.style.left=Math.random()*100+"%";
+ document.body.appendChild(s);
+}
+
+// قلوب
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"%";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+},400);
+
+// دخول
+function start(){
+ if(pass.value=="LOVE"){
+  login.style.display="none";
+  site.style.display="block";
+ }else{
+  alert("غلط 😏");
+ }
+}
+
+// عداد
+let startDate=new Date("2025-12-17");
+setInterval(()=>{
+ let d=Math.floor((new Date()-startDate)/(1000*60*60*24));
+ days.innerText=d+" يوم حب ❤️";
+},1000);
+
+// كروت
+let w=["ماحبتش ولا","بحب و لا هحب","حد زي ما حبيتك","يا أجمل حاجة في حياتي"];
+let done=[0,0,0,0];
+function r(i){
+ document.getElementsByClassName("card")[i].innerText=w[i];
+ done[i]=1;
+ if(done.every(x=>x)) final.innerText=w.join(" ");
+}
+
+// زر حب
+function loveClick(){
+ for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.innerHTML="💖";
+  h.style.position="fixed";
+  h.style.left=Math.random()*100+"%";
+  h.style.top=Math.random()*100+"%";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),2000);
+ }
+ final.innerText="عارفة إنك ضغطت... وده كفاية عندي يا بودي ❤️";
+}
+
+// كل الصور
+let imgs=[
+"https://drive.google.com/uc?export=view&id=1yPL1-VaDj6BGEQUisWa-yaOuX6LXOCoZ",
+"https://drive.google.com/uc?export=view&id=1q1XbuBJcAoZ7t6dMY6xx10C0GVYJZcxt",
+"https://drive.google.com/uc?export=view&id=1ubSQux3AvUxX7vJJP2NmKNg_jNvPhn1g",
+"https://drive.google.com/uc?export=view&id=12QTLhPkdkQtRwudj_ncaHtE-UOaS3lJR",
+"https://drive.google.com/uc?export=view&id=1Y3X-V-jZa1UTUVea7IGtPmlBmPA6vGLW",
+"https://drive.google.com/uc?export=view&id=1D6nwLlysa7qJoxUbEbZMckf1HYHvx6uU",
+"https://drive.google.com/uc?export=view&id=1FSWJ6AE_gOB6JY9c6aMqrRsYO5P_aIU4",
+"https://drive.google.com/uc?export=view&id=1XwoqTG3qDW_4shPSHPdjpCib4omJ7Ift",
+"https://drive.google.com/uc?export=view&id=126A0zVj9neD7t8nTkRvJWtdhIfB8b5hQ",
+"https://drive.google.com/uc?export=view&id=12g6LdtTL_oBaWE8zzIEUd0j0PV6r_Dci",
+"https://drive.google.com/uc?export=view&id=13TxT1adpBRXo9LpzTkrM_yzruU83z-S0",
+"https://drive.google.com/uc?export=view&id=1u-r7bvRElAqSIZL8VgpFWwDsBFQgfZuB",
+"https://drive.google.com/uc?export=view&id=166wKyhQdS4A45tuTLIy1NTtO-PS_8szJ",
+"https://drive.google.com/uc?export=view&id=16GkUk2ap4Z8-1mNnMyY_fwvzC0CiRWBo",
+"https://drive.google.com/uc?export=view&id=1oQmcS_Zp-ZiDO6qxj-p7w4jOu7wr3toV"
+];
+
+imgs.forEach((s,i)=>{
+ let img=document.createElement("img");
+ img.src=s;
+ g.appendChild(img);
+ setTimeout(()=>img.classList.add("show"),i*500);
+});
+
+// مفاجأة
+function showBox(){
+ box.style.display="block";
+}
+
+</script></body>
+</html>
